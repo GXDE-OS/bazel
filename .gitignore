@@ -37,3 +37,15 @@ eclipse-*bin/
 user.bazelrc
 # Generated directories from 3p deps that may be triggered by IDEs.
 /third_party/java/proguard/**/build
+# Debian packaging build artifacts.
+/debian/bazel/
+/debian/.debhelper/
+/debian/debhelper-build-stamp
+/debian/files
+/debian/substvars
+/debian/*.debhelper
+/debian/*.log
+/*.build
+/*.buildinfo
+/*.changes
+/*.deb

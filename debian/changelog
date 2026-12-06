@@ -1,0 +1,8 @@
+bazel (11.0.0~pre.20261117.1-1) unstable; urgency=medium
+
+  * Initial Debian packaging of the Bazel 11.0.0 pre-release
+    snapshot. The Bazel launcher is bootstrapped from source with
+    compile.sh, so no prebuilt Bazel binary is required.
+
+ -- The Bazel Authors <bazel-discuss@googlegroups.com>  Sun, 06 Dec 2026 12:00:00 +0800
+

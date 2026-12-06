@@ -1,0 +1,41 @@
+Source: bazel
+Section: contrib/devel
+Priority: optional
+Maintainer: The Bazel Authors <bazel-discuss@googlegroups.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ g++,
+ git,
+ openjdk-25-jdk-headless,
+ python3,
+ rustc,
+ unzip,
+ zlib1g-dev,
+Standards-Version: 4.7.0
+Homepage: https://bazel.build
+Vcs-Git: https://github.com/bazelbuild/bazel.git
+Vcs-Browser: https://github.com/bazelbuild/bazel
+
+Package: bazel
+Architecture: any
+Depends:
+ g++,
+ python3,
+ unzip,
+ zlib1g-dev,
+ ${misc:Depends},
+ ${shlibs:Depends},
+Suggests:
+ bash-completion,
+ zsh,
+ default-jdk-headless | openjdk-25-jdk-headless,
+Description: Fast and correct build system
+ Bazel is a tool that automates software builds and tests. Supported
+ build tasks include running compilers and linkers to produce
+ executable programs and libraries, and assembling deployable packages
+ for Android, iOS and other target environments. Bazel is similar to
+ other tools like Make, Ant, Gradle, Buck, Pants and Maven.
+ .
+ This package ships the no-JDK variant of Bazel, so a Java
+ development kit needs to be installed separately to build Java
+ targets.
