@@ -27,6 +27,16 @@ DIST_SHA256 := 3739d3d5ae5cc128408e2ff444ab799662869051a0b6a2bcd56b21d60b9df267
 # Temurin) that does not exist inside the build chroot.
 export JAVA_HOME := /usr/lib/jvm/java-25-openjdk-$(DEB_HOST_ARCH)
 
+# The runner's Android SDK/NDK variables leak in the same way. With
+# ANDROID_HOME set, rules_android tries to load an SDK that is not in
+# the chroot and aborts analysis of //src:bazel_nojdk; unset, it stubs
+# the SDK out.
+unexport ANDROID_HOME ANDROID_SDK_ROOT ANDROID_NDK ANDROID_NDK_HOME \
+	ANDROID_NDK_ROOT ANDROID_NDK_LATEST_HOME
+
+# Plain progress output: the curses UI floods CI logs with escapes.
+export EXTRA_BAZEL_ARGS := --curses=no --color=no
+
 # Stamp the embedded version from the Debian changelog instead of the
 # git-derived default, so the binary reports the packaged version.
 export EMBED_LABEL := $(DEB_VERSION_UPSTREAM)
