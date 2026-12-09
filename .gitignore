@@ -49,3 +49,6 @@ user.bazelrc
 /*.buildinfo
 /*.changes
 /*.deb
+# Bazel -dist.zip fetched by debian/rules get-orig-source.
+/bazel-dist/
+/bazel-dist.zip

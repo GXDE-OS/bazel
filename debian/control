@@ -3,6 +3,8 @@ Section: contrib/devel
 Priority: optional
 Maintainer: The Bazel Authors <bazel-discuss@googlegroups.com>
 Build-Depends:
+ ca-certificates,
+ curl,
  debhelper-compat (= 13),
  g++,
  git,
